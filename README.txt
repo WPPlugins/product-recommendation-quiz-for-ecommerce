@@ -5,7 +5,7 @@ Tags: product recommendation, quiz builder, woocommerce, sales automation, sales
 Requires at least: 3.0.1
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 2.0.15
+Stable tag: 2.0.16
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,8 +73,9 @@ Google Analytics, Mailchimp, Klaviyo, HubSpot, webhooks, and many more via [Zapi
 
 == See the plugin in action ==
 
-Explore how the plugin works in our [demo store](https://woo.revenuehunt.com/ "Demo Skincare Store with Quiz")
+Explore how your customers will see the quiz in our [demo store](https://woo.revenuehunt.com/ "Demo Skincare Store with Quiz")
 
+Try the quiz builder plugin for free on a [dummy site](https://tastewp.com/template/d2pbbNMPvZg "Demo WooCommerce Dashboard")
 
 == Installation ==
 
