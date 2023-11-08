@@ -16,7 +16,7 @@
  * Plugin Name:       Product Recommendation Quiz for eCommerce
  * Plugin URI:        https://revenuehunt.com/product-recommendation-quiz-woocommerce/
  * Description:       Advise and delight your customers by engaging them with a personal shopper experience on your store, guiding your customers from start to cart and helping them find the products that best match their needs.
- * Version:           2.1.2
+ * Version:           2.2.0
  * Author:            RevenueHunt
  * Author URI:        https://revenuehunt.com/
  * License:           GPL-2.0+
@@ -34,7 +34,7 @@ if (!defined('WPINC')) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define('PRQ_PLUGIN_VERSION', '2.1.2');
+define('PRQ_PLUGIN_VERSION', '2.2.0');
 
 /**
  * The code that runs during plugin activation.
@@ -78,7 +78,13 @@ function product_recommendation_quiz_for_ecommerce_run() {
 	$plugin->run();
 }
 
-function prq_set_token() {
+function prq_set_token($data) {
+    $post = $data->get_json_params();
+
+    if (!$post) {
+        return new WP_Error('empty_data', 'No data provided', array('status' => 400));
+    }
+
 	$post = $_REQUEST;
 	
 	if (!$post) {
@@ -111,18 +117,25 @@ function prq_deactivate_plugin() {
 	$GLOBALS['wp_object_cache']->delete( 'rh_token', 'options' );
 }
 
-add_action('rest_api_init', function() {
-	register_rest_route('prq/v1', 'settoken', array(
-		'methods' => 'POST',
-		'callback' => 'prq_set_token',
-		'permission_callback' => function($request) {
-			$has_valid_params = !empty($request->get_param('signature')) &&
-			!empty($request->get_param('shop_hashid')) &&
-			!empty($request->get_param('token'));
-			return $has_valid_params;
-		},
-	));
-});
+add_action('rest_api_init', 'register_prq_set_token');
+
+function register_prq_set_token() {
+    register_rest_route('wc/v3', 'prq_set_token', array(
+        'methods' => 'POST',
+        'callback' => 'prq_set_token',
+        'permission_callback' => 'check_woocommerce_api_permission'
+    ));
+}
+
+function check_woocommerce_api_permission($request) {
+    // Include WooCommerce API class for authentication
+    if (!class_exists('WC_API_Authentication')) {
+        include_once dirname(WC_PLUGIN_FILE).'/includes/api/class-wc-api-authentication.php';
+    }
+    $auth = new WC_API_Authentication();
+    $user_id = $auth->authenticate($request);
+    return $user_id && !is_wp_error($user_id);
+}
 
 add_action( 'before_woocommerce_init', function() {
 	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {

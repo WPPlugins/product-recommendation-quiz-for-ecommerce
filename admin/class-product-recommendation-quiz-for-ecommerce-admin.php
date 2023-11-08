@@ -110,6 +110,8 @@ class Product_Recommendation_Quiz_For_Ecommerce_Admin {
 		
 		$data = sprintf('hashid=%s&domain=%s&plugin_version=%s&timestamp=%s', $shop_hashid, PRQ_STORE_URL, PRQ_PLUGIN_VERSION, (string) $time );
 		$hmac = base64_encode(hash_hmac('sha256', $data, $api_key, true));
+
+		update_option('rh_oauth_hmac', $hmac, false);
 				
 		$request = array(
 			'timestamp' => $time,
