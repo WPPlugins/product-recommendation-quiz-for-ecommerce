@@ -110,8 +110,6 @@ class Product_Recommendation_Quiz_For_Ecommerce_Admin {
 		
 		$data = sprintf('hashid=%s&domain=%s&plugin_version=%s&timestamp=%s', $shop_hashid, PRQ_STORE_URL, PRQ_PLUGIN_VERSION, (string) $time );
 		$hmac = base64_encode(hash_hmac('sha256', $data, $api_key, true));
-
-		update_option('rh_oauth_hmac', $hmac, false);
 				
 		$request = array(
 			'timestamp' => $time,
@@ -172,6 +170,10 @@ class Product_Recommendation_Quiz_For_Ecommerce_Admin {
 			<p class="lg alcenter"><?php esc_html_e( 'We just need you to grant this plugin permission to access your WooCommerce store:', 'product-recommendation-quiz-for-ecommerce' ); ?></p>
 			<p class="lg alcenter mtop-30">
 				<a class="btn btn-main" href="<?php echo esc_url($this->prquiz_get_woocommerce_auth_url()); ?>"><?php esc_html_e( 'grant permission now', 'product-recommendation-quiz-for-ecommerce' ); ?></a>
+			</p>
+			<p class="alcenter mtop-30">
+				<?php esc_html_e( 'Are you having trouble granting access? ', 'product-recommendation-quiz-for-ecommerce' ); ?><?php esc_html_e( 'Check out ', 'product-recommendation-quiz-for-ecommerce' ); ?>
+				<a href="https://revenuehunt.com/faqs/troubleshooting-product-recommendation-quiz-app-issues-for-wordpress-woocommerce/" target="_blank"><?php esc_html_e( 'this article', 'product-recommendation-quiz-for-ecommerce' ); ?></a>
 			</p>
 		</div>
 		<?php
