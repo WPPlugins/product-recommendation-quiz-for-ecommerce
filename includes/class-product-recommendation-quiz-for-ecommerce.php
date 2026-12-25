@@ -33,15 +33,6 @@ if ( ! defined( 'WPINC' ) ) {
 class Product_Recommendation_Quiz_For_Ecommerce {
 
 	/**
-	 * The loader that's responsible for maintaining and registering all hooks that power
-	 * the plugin.
-	 *
-	 * @since    1.0.0
-	 * @var      Product_Recommendation_Quiz_For_Ecommerce_Loader    $loader    Maintains and registers all hooks for the plugin.
-	 */
-	protected $loader;
-
-	/**
 	 * The unique identifier of this plugin.
 	 *
 	 * @since    1.0.0
@@ -60,9 +51,8 @@ class Product_Recommendation_Quiz_For_Ecommerce {
 	/**
 	 * Define the core functionality of the plugin.
 	 *
-	 * Set the plugin name and the plugin version that can be used throughout the plugin.
-	 * Load the dependencies, define the locale, and set the hooks for the admin area and
-	 * the public-facing side of the site.
+	 * Sets the plugin name and version and defines the runtime constants used
+	 * throughout the plugin. Hook registration happens in run().
 	 *
 	 * @since    1.0.0
 	 */
@@ -82,23 +72,18 @@ class Product_Recommendation_Quiz_For_Ecommerce {
 		define( 'PRQ_WOO_VERSION', $this->get_woo_version() );
 		define( 'PRQ_WP_VERSION', get_bloginfo( 'version' ) );
 
+		// A must-use plugin may set both first (a test store on a local RevenueHunt).
 		if ( self::is_development_environment( PRQ_STORE_URL ) ) {
-			// Development environment
-			// ssh -R 80:localhost:3000 ssh.localhost.run
-			define( 'PRQ_API_URL', 'https://xxx-xxx.localhost.run' );
-			define( 'PRQ_ADMIN_URL', 'http://localhost:9528' );
+			// Development environment (ssh -R 80:localhost:3000 ssh.localhost.run).
+			defined( 'PRQ_API_URL' ) || define( 'PRQ_API_URL', 'https://xxx-xxx.localhost.run' );
+			defined( 'PRQ_ADMIN_URL' ) || define( 'PRQ_ADMIN_URL', 'http://localhost:9528' );
 		} else {
-			// Production environment
-			define( 'PRQ_API_URL', 'https://api.revenuehunt.com' );
-			define( 'PRQ_ADMIN_URL', 'https://admin.revenuehunt.com' );
+			// Production environment.
+			defined( 'PRQ_API_URL' ) || define( 'PRQ_API_URL', 'https://api.revenuehunt.com' );
+			defined( 'PRQ_ADMIN_URL' ) || define( 'PRQ_ADMIN_URL', 'https://admin.revenuehunt.com' );
 		}
 
 		$this->plugin_name = 'product-recommendation-quiz-for-ecommerce';
-
-		$this->load_dependencies();
-		$this->set_locale();
-		$this->define_admin_hooks();
-		$this->define_public_hooks();
 	}
 
 	/**
@@ -134,9 +119,9 @@ class Product_Recommendation_Quiz_For_Ecommerce {
 		$dev_patterns = array(
 			'/\.local$/i',      // .local domains (Local by Flywheel, etc.)
 			'/\.test$/i',       // .test domains (Laravel Valet, etc.)
-			'/localhost/i',     // localhost
-			'/\.ddev\.site$/i', // DDEV
-			'/\.lndo\.site$/i', // Lando
+			'/^([^\/:]+\.)?localhost(:\d+)?(\/|$)/i', // localhost as the host, not a word anywhere in the address.
+			'/\.ddev\.site$/i', // DDEV.
+			'/\.lndo\.site$/i', // Lando.
 		);
 
 		foreach ( $dev_patterns as $pattern ) {
@@ -188,6 +173,11 @@ class Product_Recommendation_Quiz_For_Ecommerce {
 			return false;
 		}
 
+		// Only a real admin page: a visitor's link can contain /wp-admin/ too, and its page may be cached.
+		if ( ! is_admin() ) {
+			return false;
+		}
+
 		$pattern = '/https?:\/\/(.*?)\/wp-admin\//';
 		preg_match( $pattern, $url, $matches );
 
@@ -220,124 +210,44 @@ class Product_Recommendation_Quiz_For_Ecommerce {
 	}
 
 	/**
-	 * Load the required dependencies for this plugin.
+	 * Register all of the plugin's WordPress hooks.
 	 *
-	 * Include the following files that make up the plugin:
-	 *
-	 * - Product_Recommendation_Quiz_For_Ecommerce_Loader. Orchestrates the hooks of the plugin.
-	 * - Product_Recommendation_Quiz_For_Ecommerce_I18n. Defines internationalization functionality.
-	 * - Product_Recommendation_Quiz_For_Ecommerce_Admin. Defines all hooks for the admin area.
-	 * - Product_Recommendation_Quiz_For_Ecommerce_Public. Defines all hooks for the public side of the site.
-	 *
-	 * Create an instance of the loader which will be used to register the hooks
-	 * with WordPress.
-	 *
-	 * @since    1.0.0
-	 */
-	private function load_dependencies() {
-		/**
-		 * The class responsible for orchestrating the actions and filters of the
-		 * core plugin.
-		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-product-recommendation-quiz-for-ecommerce-loader.php';
-
-		/**
-		 * The class responsible for defining internationalization functionality
-		 * of the plugin.
-		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-product-recommendation-quiz-for-ecommerce-i18n.php';
-
-		/**
-		 * The class responsible for defining all actions that occur in the admin area.
-		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-product-recommendation-quiz-for-ecommerce-admin.php';
-
-		/**
-		 * The class responsible for defining all actions that occur in the public-facing
-		 * side of the site.
-		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-product-recommendation-quiz-for-ecommerce-public.php';
-
-		$this->loader = new Product_Recommendation_Quiz_For_Ecommerce_Loader();
-	}
-
-	/**
-	 * Define the locale for this plugin for internationalization.
-	 *
-	 * Uses the Product_Recommendation_Quiz_For_Ecommerce_I18n class in order to set the domain and to register the hook
-	 * with WordPress.
-	 *
-	 * @since    1.0.0
-	 */
-	private function set_locale() {
-		$plugin_i18n = new Product_Recommendation_Quiz_For_Ecommerce_I18n();
-
-		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-	}
-
-	/**
-	 * Register all of the hooks related to the admin area functionality
-	 * of the plugin.
-	 *
-	 * @since    1.0.0
-	 */
-	private function define_admin_hooks() {
-		$plugin_admin = new Product_Recommendation_Quiz_For_Ecommerce_Admin( $this->get_plugin_name(), $this->get_version() );
-
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
-		$this->loader->add_action( 'admin_menu', $plugin_admin, 'my_plugin_menu' );
-	}
-
-	/**
-	 * Register all of the hooks related to the public-facing functionality
-	 * of the plugin.
-	 *
-	 * @since    1.0.0
-	 */
-	private function define_public_hooks() {
-		$plugin_public = new Product_Recommendation_Quiz_For_Ecommerce_Public( $this->get_plugin_name(), $this->get_version() );
-
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
-	}
-
-	/**
-	 * Run the loader to execute all of the hooks with WordPress.
+	 * Collaborators are instantiated here and their hooks registered directly;
+	 * WordPress holds the callback references for the rest of the request, so
+	 * the local instances persist. Classes are pulled in on demand by the
+	 * plugin autoloader (registered in the bootstrap file).
 	 *
 	 * @since    1.0.0
 	 */
 	public function run() {
-		$this->loader->run();
-	}
+		$i18n      = new Product_Recommendation_Quiz_For_Ecommerce_I18n();
+		$menu      = new Product_Recommendation_Quiz_For_Ecommerce_Admin_Menu( $this->plugin_name, $this->version );
+		$embed     = new Product_Recommendation_Quiz_For_Ecommerce_Front_Embed_Script( $this->plugin_name, $this->version );
+		$delivery  = Product_Recommendation_Quiz_For_Ecommerce_Delivery_Resolver::resolve( $this->plugin_name, $this->version );
+		$shortcode = new Product_Recommendation_Quiz_For_Ecommerce_Front_Shortcode( $delivery );
+		$block     = new Product_Recommendation_Quiz_For_Ecommerce_Front_Block( $delivery );
+		$health    = new Product_Recommendation_Quiz_For_Ecommerce_Site_Health();
+		$embeds    = new Product_Recommendation_Quiz_For_Ecommerce_Admin_Embeds_Page();
+		$global    = new Product_Recommendation_Quiz_For_Ecommerce_Front_Global_Embed();
+		$blocks    = new Product_Recommendation_Quiz_For_Ecommerce_Front_Embed_Blocks( $delivery );
 
-	/**
-	 * The name of the plugin used to uniquely identify it within the context of
-	 * WordPress and to define internationalization functionality.
-	 *
-	 * @since     1.0.0
-	 * @return    string    The name of the plugin.
-	 */
-	public function get_plugin_name() {
-		return $this->plugin_name;
-	}
-
-	/**
-	 * The reference to the class that orchestrates the hooks with the plugin.
-	 *
-	 * @since     1.0.0
-	 * @return    Product_Recommendation_Quiz_For_Ecommerce_Loader    Orchestrates the hooks of the plugin.
-	 */
-	public function get_loader() {
-		return $this->loader;
-	}
-
-	/**
-	 * Retrieve the version number of the plugin.
-	 *
-	 * @since     1.0.0
-	 * @return    string    The version number of the plugin.
-	 */
-	public function get_version() {
-		return $this->version;
+		add_action( 'plugins_loaded', array( $i18n, 'load_plugin_textdomain' ) );
+		add_action( 'admin_enqueue_scripts', array( $menu, 'enqueue_scripts' ) );
+		add_action( 'admin_menu', array( $menu, 'my_plugin_menu' ) );
+		add_action( 'admin_menu', array( $embeds, 'add_menu' ) );
+		add_action( 'admin_init', array( $embeds, 'register_settings' ) );
+		add_action( 'wp_enqueue_scripts', array( $embed, 'enqueue_scripts' ) );
+		add_filter( 'script_loader_tag', array( $embed, 'add_async_to_embed_script' ), 10, 3 );
+		if ( $delivery instanceof Product_Recommendation_Quiz_For_Ecommerce_V2_Delivery ) {
+			add_action( 'wp_enqueue_scripts', array( $delivery, 'site_wide' ) );
+			add_action( 'wp_footer', array( $delivery, 'footer' ), 9 );
+		} else {
+			add_action( 'wp_footer', array( $global, 'render' ) );
+		}
+		add_action( 'init', array( $shortcode, 'register' ) );
+		add_action( 'init', array( $block, 'register' ) );
+		add_action( 'init', array( $blocks, 'register' ) );
+		add_filter( 'site_status_tests', array( $health, 'register_tests' ) );
 	}
 
 }

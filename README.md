@@ -1,13 +1,13 @@
-# Product Recommendation Quiz for WooCommerce
+# Quiz Builder for WooCommerce - Product Recommendations
 
-Turn shoppers into leads and buyers with interactive product recommendation quizzes.
+Turn WooCommerce shoppers into leads and buyers with an interactive product recommendation quiz builder.
 
 ## Description
 
 Build beautiful, high-converting product recommendation quizzes — no coding needed.  
 The [Product Recommendation Quiz for WooCommerce](https://revenuehunt.com/product-recommendation-quiz-woocommerce/ "Product Recommendation Quiz for WooCommerce") helps you guide every shopper to their perfect product, collect valuable data, and drive measurable results across your store and marketing channels.
 
-[![Product Recommendation Quiz for WooCommerce](https://img.youtube.com/vi/SX-BZBl1PFw/0.jpg)](http://www.youtube.com/watch?v=SX-BZBl1PFw)
+[![Product Recommendation Quiz for WooCommerce](https://img.youtube.com/vi/gOpJRkRLfbc/0.jpg)](http://www.youtube.com/watch?v=gOpJRkRLfbc)
 
 Create stunning quizzes with our **AI-powered quiz builder**, gain insights into your customers’ preferences, and sync results with your mailing list or CRM to launch high-ROI marketing campaigns.  
 Start creating personalized shopping experiences that boost engagement, conversions, and loyalty.
@@ -68,7 +68,6 @@ Easily connect with your favorite tools, including:
 ## See the Plugin in Action
 
 Explore how the plugin works in our [product recommendation quiz demo store](https://productrecommendationquiz.com/ "Demo Product Recommendation Quiz Store").  
-Or build your own quiz for free on a [test site](https://tastewp.com/template/d2pbbNMPvZg "Demo WooCommerce Dashboard").
 
 ## Installation
 
@@ -112,9 +111,9 @@ Please refer to our [FAQs page](https://revenuehunt.com/faqs/ "Frequently Asked 
 
 ## Technical Specifications
 
-* Requires at least WP version: 3.0.1  
-* Tested up to WP version: 6.8.3  
-* Requires PHP: 5.6 or above  
-* Stable tag: 2.3.0  
+* Requires at least WP version: 6.0  
+* Tested up to WP version: 7.2
+* Requires PHP: 7.4 or above  
+* Stable tag: 3.0.4  
 * License: GPLv2 or later  
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html

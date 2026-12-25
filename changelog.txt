@@ -1,5 +1,90 @@
 *** Product Recommendation Quiz for WooCommerce ***
 
+2026-12-25 - version 3.0.4
+* Security - Post content can no longer use the quiz scripts to run its own code on your store
+* Security - A quiz with custom code turned off no longer runs any script, and quiz links open only safe addresses
+* Security - Adding media from a web address refuses more addresses inside your host's own network
+* Fix - With a cookie banner that uses the WP Consent API, the quiz passes a shopper's email to the Klaviyo script on your page only after marketing consent, and counts quiz visits only after statistics consent. Klaviyo set up inside your quiz works as before
+* Fix - An unreadable link or an empty quiz widget on a page no longer stops the popups and other quizzes there
+* Fix - Extra parameters after the code of a quiz link reach the quiz, and a custom cart page can be a full address on your store
+* Improvement - In quizzes made with the new RevenueHunt app, the progress bar starts at 0%, and a retake starts empty when "Pre-fill answers on retake" is off. Prices whose WooCommerce format the quiz can't copy now follow your site's language
+
+2026-12-25 - version 3.0.3
+* Improvement - Order webhooks now send RevenueHunt only what is needed to credit a sale: the order ID, its total and the quiz or assistant that led to it
+* Security - Hardened the signed connection and the store address check
+* Fix - Order tracking restarts by itself after this plugin or WooCommerce was turned off and on again, or after WooCommerce disabled it because of failed deliveries. If it had already stopped after you reactivated the plugin, deactivate and activate the plugin once more
+* Fix - Order tracking keeps working when the user who connected the store is deleted
+* Fix - Connecting your store twice at the same moment no longer leaves extra order webhooks active in WooCommerce
+* Fix - The product sync no longer stops for good after an interrupted sync, and custom fields chosen during a sync are included
+* Fix - Deleting the plugin removes its settings, connection and published copies, also after switching back to the previous app and on every site of a multisite network
+
+2026-12-22 - version 3.0.2
+* Security - Only a store administrator can now set up or change the connection between your store and RevenueHunt
+
+2026-12-21 - version 3.0.1
+* Security - Hardened the connection between your store and RevenueHunt
+* Fix - A copy of your site that WordPress marks as staging, development or local (WP_ENVIRONMENT_TYPE) no longer takes over your live store's RevenueHunt connection
+
+2026-12-16 - version 3.0.0
+* New - Works with the new RevenueHunt admin: build quizzes and store assistants on the plugin's Product Quiz page, with RevenueHunt's menu in the WordPress admin
+* New - With the new admin, published quizzes and store assistants are kept on your site and served from it, with a RevenueHunt Assistant block for pages
+* New - With the new admin, your WooCommerce catalogue syncs to RevenueHunt every night and on demand, through WooCommerce's scheduled actions
+* New - With the new admin, quiz and assistant images can come from your WordPress Media Library
+* New - Quiz pixel events (Google Analytics, Meta Pixel) wait for the visitor's marketing consent through the WP Consent API, and are not sent when the browser signals Global Privacy Control
+* Dev - The storefront quiz script now ships with the plugin instead of loading from RevenueHunt's servers. It no longer loads Meta's Pixel script; quiz events go to the Pixel your site already loads
+* Dev - The plugin no longer loads RevenueHunt's quiz script on WordPress admin pages
+* Dev - The WordPress user who opens the RevenueHunt page is added as a contact when they open it, no longer in the background on other admin pages. See External services
+* Dev - Tested up to WordPress 7.2 and WooCommerce 11.3.2
+* Fix - Block settings are sanitized before the new admin's quiz button, popup, link and assistant blocks render them
+
+2026-06-26 - version 2.5.6
+* Dev - Marked the quiz block and shortcode rendering as reviewed for the security scanner; attributes are sanitized and output-escaped (no functional change)
+
+2026-06-26 - version 2.5.1
+* Fix - Sanitize quiz block and shortcode attributes at render time to harden against potential cross-site scripting
+
+2026-06-17 - version 2.5.0
+* New - Capture the connecting store operator (the logged-in WordPress admin) as a contact, in addition to the store email
+
+2026-05-30 - version 2.4.0
+* New - Place the quiz inline with a [product_recommendation_quiz] shortcode or the new "Product Recommendation Quiz" block
+* New - "Full width quiz" option on the inline block/shortcode to make a placed quiz span the full width of the screen
+* New - WordPress Site Health checks for the plugin's prerequisites (permalink structure, HTTPS, WPML compatibility, REST API reachability)
+* Dev - Declared compatibility with the WooCommerce Cart and Checkout Blocks
+* Dev - Delivery-agnostic placement seam and a pluggable connection layer that future editions reuse
+
+2026-05-29 - version 2.3.10
+* New - Admin screens, setup flow and error notices are now fully translatable (community translations via translate.wordpress.org)
+* Dev - i18n: whole-sentence translatable strings, .pot regenerated in the build, translation-freshness + split-sentence checks in CI
+
+2026-05-29 - version 2.3.9
+* Fix - Hardened rate limiting on the connection endpoints (server-verified IP; X-Forwarded-For ignored unless a proxy is explicitly trusted; no fail-open when the IP is unknown)
+* Fix - Deactivating the plugin no longer deletes your connection credentials; only uninstalling does
+* Fix - Connection credentials are now format-validated, and the plugin sends a fixed user-agent to its API instead of forwarding the visitor's
+* Dev - The WordPress and WooCommerce editions now build from a single shared source; external services are now documented in the readme
+
+2026-05-27 - version 2.3.8
+* Dev - Refreshed plugin intro video on the WordPress.org listing
+
+2026-05-26 - version 2.3.7
+* Dev - Refreshed plugin intro video on the WordPress.org listing
+
+2026-05-26 - version 2.3.6
+* Dev - Tested up to WooCommerce 10.7.0
+
+2026-05-26 - version 2.3.5
+* Dev - Replace raw cURL with WordPress HTTP API (wp_remote_post) for better hosting compatibility
+* Dev - Use wp_parse_url() for cross-PHP-version URL parsing consistency
+* Dev - Prefix REST API callback functions to align with WordPress.org naming conventions
+
+2026-05-26 - version 2.3.4
+* Dev - tested up to WP 7.0
+* Dev - PHP 8.5 compatibility (avoid redundant curl_close on PHP 8.5+)
+
+2026-02-22 - version 2.3.3
+* Fix - Skip loading embed.js on WooCommerce checkout and cart pages to prevent connection timeouts from blocking critical shopping pages
+* Fix - Load embed.js with async attribute so a slow or failed connection to RevenueHunt servers never blocks page rendering
+
 2026-02-02 - version 2.3.2
 * Fix - Exclude .dev TLD from local development detection patterns (.dev is a legitimate production domain owned by Google)
 
